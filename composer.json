@@ -1,14 +1,14 @@
 {
     "name": "restaurant_template/restaurant_template",
     "type": "typo3-cms-extension",
-    "description": "A one-page responsive template for restaurants, bakeries, small businesses and startups.  https://typo3.restaurant-template.softsolutions4u.de/ Version note: This release supports TYPO3 13.4 LTS and 14.3 LTS (all patch releases). Need help upgrading or migrating? Write to us at typo3support@softsolutions4u.com. Before you install: This extension is built for new TYPO3 installations. It sets up its own pages and will replace any pages already on your site, so we recommend starting from a fresh setup. If masking doesn't work as expected, check your Apache ModSecurity settings. Support: Questions? We're happy to help at typo3support@softsolutions4u.com.",
+    "description": "Restaurant Template - Free responsive TYPO3 sitepackage for restaurants, bakeries, small businesses and startups, built with Fluid. Compatible with TYPO3 v13 and v14. Demo link : https://typo3.restaurant-template.softsolutions4u.de/  | Support: info@softsolutions4u.com | Developed by SoftSolutions4U: softsolutions4u.com (English) and softsolutions4u.de (German).",  
     "homepage": "https://www.softsolutions4u.com/",
     "license": "GPL-2.0-or-later",
     "authors": [
         {
-            "name": "Soft Solutions4U",
+            "name": "SoftSolutions4U",
             "email": "info@softsolutions4u.com",
-            "role": "Developed by SoftSolutions4U"
+            "role": "Developer"
         }
     ],
     "keywords": [
@@ -19,18 +19,18 @@
         "one page"
     ],
     "require": {
-        "php": "^8.2",
-        "typo3/cms-core": "^13.4 || ^14.3",
-        "typo3/cms-backend": "^13.4 || ^14.3",
-        "typo3/cms-frontend": "^13.4 || ^14.3",
-        "typo3/cms-fluid": "^13.4 || ^14.3",
-        "typo3/cms-fluid-styled-content": "^13.4 || ^14.3",
-        "typo3/cms-rte-ckeditor": "^13.4 || ^14.3",
-        "typo3/cms-form": "^13.4 || ^14.3"
+        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+        "typo3/cms-core": "13.4.* || 14.3.*",
+        "typo3/cms-backend": "13.4.* || 14.3.*",
+        "typo3/cms-frontend": "13.4.* || 14.3.*",
+        "typo3/cms-fluid": "13.4.* || 14.3.*",
+        "typo3/cms-fluid-styled-content": "13.4.* || 14.3.*",
+        "typo3/cms-rte-ckeditor": "13.4.* || 14.3.*",
+        "typo3/cms-form": "13.4.* || 14.3.*",
     },
     "suggest": {
-        "clickstorm/go-maps-ext": "Map of the demo site (^8.1)",
-        "clickstorm/cs-seo": "Additional SEO fields (^9 for TYPO3 13.4, ^10 for TYPO3 14.3)"
+        "clickstorm/go-maps-ext": "Google map of the demo site (^8.1)",
+        "clickstorm/cs-seo": "SEO fields (TYPO3 13: ^9, TYPO3 14: ^10)"
     },
     "autoload": {
         "psr-4": {
