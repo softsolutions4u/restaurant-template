@@ -1,147 +1,479 @@
-# Restaurant – One page responsive template (TYPO3 13 LTS / 14 LTS)
+# Restaurant Template
+One-page responsive TYPO3 template for restaurants, bakeries, cafés, small businesses and startups.
 
-One page responsive template for restaurants, bakeries, small businesses and startups.
 
-Version 2.x is a port of version 1.0.0 (TYPO3 8.7 / 9.5) to **TYPO3 13.4 LTS and 14.3 LTS**.
-Since 2.1.0 the booking form uses the TYPO3 core form framework (EXT:form) instead of powermail.
+# Installation Guide (Composer mode)
 
-| Requirement | Version |
+> ## ⚠️ Fresh installations only
+>
+> When the extension is set up, TYPO3 imports the demo data from `ext_tables_static+adt.sql`
+> and **empties these tables first**:
+> `pages`, `tt_content`, `sys_file`, `sys_file_metadata`, `sys_file_reference`, `sys_template`
+> and all `tx_restauranttemplate_*` tables.
+>
+> - **Never install this extension into a site that already has content.**
+> - This happens every time `vendor/bin/typo3 extension:setup` runs. Many deployment
+>   scripts run it automatically after `composer install`.
+> - TYPO3 re-imports the file whenever its content changes. Do not edit or delete
+>   `ext_tables_static+adt.sql` after you start working on the site.
+> - Do not install Restaurant Template into the same database as Corporate Template.
+>   Both add many columns to `tt_content`, and the setup fails with "Row size too large".
+>   Use a separate installation and database.
+
+## 1. Overview
+
+Restaurant Template is a custom TYPO3 frontend template extension with a built-in table
+booking form based on the TYPO3 core form framework (EXT:form).
+
+**Extension details**
+
+| Property | Value |
 |---|---|
-| TYPO3 | 13.4.x or 14.3.x |
+| Extension Name | Restaurant Template |
+| Extension Key | `restaurant_template` |
+| Composer Package | `restaurant_template/restaurant_template` |
+| Extension Version | 2.1.0 |
+| TYPO3 Compatibility | TYPO3 13.4 LTS and 14.3 LTS (all patch releases) |
 | PHP | 8.2 – 8.5 |
-| fluid_styled_content, rte_ckeditor, form | from the TYPO3 core |
+| Installation Method | Composer (this guide) |
 
-Optional extensions used by the demo site:
+## 2. Prerequisites
 
-| Extension | Used for | TYPO3 13.4 | TYPO3 14.3 |
-|---|---|---|---|
-| `clickstorm/go-maps-ext` | Map (replaces cbgooglemaps) | ^8.1 | ^8.1 |
-| `clickstorm/cs-seo` | SEO fields | ^9 | ^10 |
+Before installing the extension, ensure that you have:
 
-The template works without them: their content elements simply render nothing.
+- A **fresh** TYPO3 13.4 LTS or 14.3 LTS Composer-based installation (no existing content).
+- PHP 8.2 – 8.5.
+- Composer installed.
+- Shell access to the project (for `vendor/bin/typo3`).
+- Access to the Restaurant Template 2.1.0 ZIP package.
+- A working mail configuration if the booking form should send e-mails
+  (**Admin Tools → Settings → Configure mail**).
 
-> **IMPORTANT – fresh installations only.** On the first setup TYPO3 imports the demo
-> data from `ext_tables_static+adt.sql` and **empties the tables** `pages`,
-> `tt_content`, `sys_file`, `sys_file_metadata`, `sys_file_reference`,
-> `sys_template` and the `tx_restauranttemplate_*` tables before. Never install it
-> into a site that already has content. TYPO3 re-imports this file whenever its
-> content changes, so do not edit it (or delete it) once you started to work with the site.
+The extension declares these mandatory TYPO3 dependencies:
 
-## Installation
+- TYPO3 CMS Core
+- TYPO3 CMS Backend
+- TYPO3 CMS Frontend
+- TYPO3 CMS Fluid
+- TYPO3 CMS Fluid Styled Content
+- TYPO3 CMS RTE CKEditor
+- TYPO3 CMS Form
 
-Install TYPO3 first (with or without "create site"), then add the template.
+## 3. Download Restaurant Template
 
-### Composer mode (recommended)
+1. Obtain the Restaurant Template 2.1.0 ZIP package from your extension provider.
+2. Download the ZIP file to your local computer.
+3. Extract the package.
+4. Verify that the extracted folder contains:
 
-Put the extension into a local path repository, e.g. `packages/restaurant_template`:
+```text
+restaurant_template/
+├── Classes/
+├── Configuration/
+├── Initialisation/
+├── Resources/
+├── composer.json
+├── ext_emconf.php
+├── ext_localconf.php
+├── ext_tables_static+adt.sql
+└── ext_tables.sql
+```
+
+## 4. Install Restaurant Template
+
+### Step 1: Navigate to your TYPO3 project
+
+Open your terminal and navigate to the TYPO3 project root:
+
+```bash
+cd /path/to/your/typo3-project
+```
+
+### Step 2: Create the packages directory
+
+If it does not already exist:
+
+```bash
+mkdir -p packages
+```
+
+### Step 3: Copy the extension
+
+Copy the extracted `restaurant_template` folder into:
+
+```text
+packages/restaurant_template/
+```
+
+The resulting structure should be:
+
+```text
+typo3-project/
+├── config/
+├── packages/
+│   └── restaurant_template/
+│       ├── Classes/
+│       ├── Configuration/
+│       ├── Initialisation/
+│       ├── Resources/
+│       └── composer.json
+├── public/
+├── vendor/
+├── composer.json
+└── composer.lock
+```
+
+### Step 4: Configure the Composer path repository
+
+Run:
 
 ```bash
 composer config repositories.local path 'packages/*'
-composer require restaurant_template/restaurant_template:@dev
-# optional:
-composer require clickstorm/go-maps-ext
+```
 
+Or open the main project `composer.json` and add the following entry under `repositories`:
+
+```json
+{
+    "type": "path",
+    "url": "./packages/*"
+}
+```
+
+Keep any existing Composer repositories.
+
+### Step 5: Require the extension
+
+Execute:
+
+```bash
+composer require restaurant_template/restaurant_template:@dev
+```
+
+Composer will register the local extension and resolve its mandatory dependencies.
+
+## 5. Optional Extensions
+
+The Restaurant Template supports additional integrations.
+
+| Extension | Composer Package | TYPO3 13.4 | TYPO3 14.3 |
+|---|---|---|---|
+| Go Maps (map) | `clickstorm/go-maps-ext` | ^8.1 | ^8.1 |
+| CS SEO (SEO fields) | `clickstorm/cs-seo` | ^9 | ^10 |
+
+These integrations are optional. Without them, the template still works, and their content
+elements simply render nothing.
+
+> Powermail is **not** needed. Since version 2.1.0 the booking form uses the TYPO3 core
+> form framework (EXT:form), which works on TYPO3 13.4 and 14.3 without extra extensions.
+
+**Install them before running the setup in section 7.** Then the demo map record is
+imported and its site set is added automatically. (If you install Go Maps later, run
+`extension:setup` again to import the map record.)
+
+To install Go Maps:
+
+```bash
+composer require clickstorm/go-maps-ext:^8.1
+```
+
+To install CS SEO:
+
+```bash
+# TYPO3 13.4
+composer require clickstorm/cs-seo:^9
+
+# TYPO3 14.3
+composer require clickstorm/cs-seo:^10
+```
+
+Check package compatibility before installing optional extensions.
+
+## 6. Verify Extension Installation
+
+Run:
+
+```bash
+vendor/bin/typo3 extension:list
+```
+
+Confirm that `restaurant_template` appears as an active extension.
+
+You can also check:
+
+```bash
+composer show restaurant_template/restaurant_template
+```
+
+For a local path repository, Composer may display `dev-main` as the package version. The extension's own version is defined in `ext_emconf.php`.
+
+## 7. Set Up Database and Demo Content
+
+Before applying database changes, create a database backup.
+
+Example:
+
+```bash
+mariadb-dump -u USERNAME -p DATABASE_NAME > database_backup.sql
+```
+
+Then run the setup and flush the caches:
+
+```bash
 vendor/bin/typo3 extension:setup
 vendor/bin/typo3 cache:flush
 ```
 
-### Classic mode (Extension Manager)
+The setup:
 
-1. Upload `restaurant_template_2.1.0.zip` in *Admin Tools > Extensions* (or copy the
-   folder to `typo3conf/ext/restaurant_template`) and activate it.
-2. Run `vendor/bin/typo3 extension:setup` (or `typo3/sysext/core/bin/typo3 extension:setup`).
-   This writes the site configuration (see below).
+- creates the database tables and fields of the extension,
+- imports the demo pages and content,
+- copies the demo images to `fileadmin/restaurant_template/`,
+- writes the site configuration to `config/sites/restaurant-template/config.yaml`
+  and adds the site set `restaurant-template/site`. If the TYPO3 installer already created
+  a site for root page 1, that site is replaced. Its `base` (your domain) is kept, and
+  its placeholder `setup.typoscript` is renamed to `setup.typoscript.bak`,
+- if Go Maps is installed: imports the demo map record and adds its site set
+  `clickstorm/go-maps-ext`.
 
-### What the setup does
+**Optional check in the backend:** open **Admin Tools → Maintenance → Analyze Database
+Structure** and confirm that no changes are left.
 
-* imports the demo pages and content and copies the demo images to
-  `fileadmin/restaurant_template/`,
-* writes the site configuration from `Initialisation/Site/restaurant-template/config.yaml`.
-  A site created by the TYPO3 installer is replaced: its `base` (your domain) is kept
-  and its placeholder `setup.typoscript` is renamed to `setup.typoscript.bak`,
-* when go_maps_ext is installed (now or later): imports the demo map record
-  (`Initialisation/Data/go_maps_ext.php`) and adds its site set `clickstorm/go-maps-ext`.
+> **Note:** *Analyze Database Structure* only creates tables and fields. It does **not**
+> import the demo content or write the site configuration. Use `extension:setup` for that.
 
-Google Maps needs your own API key: *Site Management > Settings* or TypoScript
-constant `plugin.tx_gomapsext.settings.apiKey`.
+> **MariaDB / MySQL 8:** if the frontend shows only the menu after the setup, the demo
+> content (`tt_content`) was not imported. See
+> [Only the menu is shown](#only-the-menu-is-shown-mariadb--mysql-8) in section 12.
 
-## Booking form (EXT:form)
+## 8. Configure Restaurant Template TypoScript
 
-* Form definition: `Resources/Private/Forms/Booking.form.yaml` (fields: first/last name,
-  e-mail, phone, date, time, persons). Content element "Form" (uid 15) on the home page.
-* **Change the receiver address** (`restaurant@test.com`): in the form definition
-  (finisher `EmailToReceiver`) or in the content element, tab *Plugin* >
-  *Override finisher settings*. Reply-To of the mail is the guest's address.
-  TYPO3 must be able to send mails (*Admin Tools > Settings > Configure mail*).
-* The form set `Configuration/Form/RestaurantTemplate/config.yaml` allows forms from
-  `EXT:restaurant_template/Resources/Private/Forms/`. TYPO3 14 discovers it automatically;
-  on TYPO3 13.4 it is registered via TypoScript (`Form.typoscript`, `ext_localconf.php`).
-* Forms in extension folders are read-only in the *Forms* module. To edit the form there,
-  duplicate it in the module and select the copy in the content element.
-* Look: `Resources/Public/Css/form.css` (field widths via the classes `rt-field-half`,
-  `rt-field-third`, `rt-clear` in the form definition).
+### Recommended: site set (already done by the setup)
 
-## Integration
+1. Open **Site Management → Sites**.
+2. Edit the site of the root page.
+3. Check that **Sets** includes `Restaurant Template`.
 
-* **Site set** `restaurant-template/site` (recommended) – provides TypoScript and
-  page TSconfig (backend layouts, CKEditor preset). Depends on `typo3/fluid-styled-content`
-  and `typo3/form`.
-* Alternatively for `sys_template` based sites: static TypoScript "Restaurant Template"
-  (includes fluid_styled_content and form) and page TSconfig "Restaurant Template"
-  (page properties > Resources). Do not combine both.
-* Constants (`Configuration/TypoScript/Main/constants.typoscript`):
-  `plugin.tx_restauranttemplate.settings.homePageUid` (page with the logo, used on the
-  404 page, default `2`), template path overrides, meta tags.
-* Backend layouts `restaurant_template_default` (home page) and `restaurant_template_Error` (404 page),
-  columns with identifiers (required from TYPO3 15).
-* 404 handling: site configuration `errorHandling` shows page 8.
+The site set provides TypoScript and page TSconfig (backend layouts, CKEditor preset).
+It depends on `typo3/fluid-styled-content` and `typo3/form`, which are loaded automatically.
 
-## Changes in 2.1.0
+### Alternative: `sys_template` based sites
 
-* Booking form: powermail (no public release for TYPO3 14) replaced by the TYPO3 core
-  form framework. Same fields and look; works on TYPO3 13.4 and 14.3 without extra extension.
-  powermail is no longer used by the template (its demo records were removed).
-* Backend layout columns have identifiers (deprecation in TYPO3 14).
-* **Updating an installation of 2.0.0:** the demo data (`ext_tables_static+adt.sql`)
-  changed, so TYPO3 imports it again on the next `extension:setup` and **replaces pages
-  and content**. Only update test/demo installations this way. For a site with real
-  content, keep your data: back up the database first, or only copy the changed files
-  (form definition, `form.css`, TypoScript, TSconfig) and create the form element yourself.
+Use this only if your site does **not** use the site set.
 
-## Changes compared to 1.0.0 (TYPO3 8.7 / 9.5)
+1. Open **Site Management → TypoScript**.
+2. Select the website's root page.
+3. Edit the TypoScript template record.
+4. On the **Advanced Options** tab, find **Include TypoScript sets** (static templates).
+5. Add **Restaurant Template (restaurant_template)**. It already includes Fluid Styled
+   Content and Form.
+6. Save the template record.
+7. Open the root page properties → **Resources** tab → **Page TSconfig** and include
+   **Restaurant Template** (backend layouts and CKEditor preset).
+8. Clear TYPO3 caches.
 
-* `composer.json` added, `ext_emconf.php`: TYPO3 `13.4–14.3`, PHP `8.2–8.5`;
-  powermail / cbgooglemaps / cs_seo are no longer dependencies; bundled copies
-  of these extensions (`Initialisation/Extensions`) removed.
-* Map: `cbgooglemaps` (last release for TYPO3 11) replaced by `go_maps_ext`.
-  The Google API key that was stored in the demo data was removed.
-* TCA (Mask export) rewritten: `cruser_id`, `dividers2tabs`, `interface`, `searchFields`,
-  `t3ver_label`, `requestUpdate`, `versioning_followPages` removed; FAL fields →
-  `type=file`, links → `type=link`; system columns created by TYPO3 from `ctrl`;
-  `ctrl.security.ignorePageTypeRestriction` instead of `allowTableOnStandardPages()`
-  (`ext_tables.php` removed).
-* Content elements registered with `addTcaSelectItem()` in an own group (new content
-  element wizard generated from TCA), core icons instead of the removed FontAwesome icon provider.
-* `ext_tables.sql`: only the inline relation fields; all other columns and the child
-  tables are created from TCA.
-* Backend preview: the removed `tt_content_drawItem` hook (`PageLayoutView`) is replaced
-  by `Classes/Preview/ContentPreviewRenderer.php` (TCA `previewRenderer`).
-* TypoScript: `.typoscript` files with `@import`, site set, `database-query` / `files` /
-  `menu` data processors; removed settings (realurl, `linkVars`, `uniqueLinkVars`,
-  `renderCharset`, `pageNotFound_handling`, ...); dead `restauranttemplate_skillsclients` setup removed.
-* Page TSconfig: `.tsconfig` files, `RTE.default.preset = restaurant_template`.
-* Fluid: hard coded `typo3conf/ext/...` image paths replaced by `f:uri.resource`
-  (works in composer mode), invalid `f:image` arguments fixed, hard coded page uids removed.
-* RTE preset migrated to CKEditor 5.
-* Demo data migrated to the TYPO3 13/14 schema (portable SQL for MySQL/MariaDB,
-  PostgreSQL and SQLite), deleted/workspace/processed-file records removed, page slugs
-  added, plugins migrated from `list_type` to CTypes (`form_formframework`, `gomapsext_show`).
+> **Do not combine both.** If the site set `restaurant-template/site` is active, do not also
+> include the static TypoScript. Otherwise the TypoScript is loaded twice.
 
-## Notes
+### Constants
 
-* The content elements "Contact info" (colPos 4) and "Opening hours" (colPos 5) exist in
-  the demo data but – as in 1.0.0 – are not part of the backend layout and not rendered.
-  They are listed as "unused" in the Page module.
-* Tested on TYPO3 13.4.39 and 14.3.11 (SQLite) with go_maps_ext 8.1.0, including
-  submitting the booking form (validation, confirmation message, e-mail to the receiver).
-* The remaining TYPO3 14 deprecation notices in the log come from go_maps_ext 8.1.0.
+| Constant | Default | Meaning |
+|---|---|---|
+| `plugin.tx_restauranttemplate.settings.homePageUid` | `2` | Page that holds the logo (also used on the 404 page) |
+
+Change it if your home page is not page `2`. Constants are defined in
+`Configuration/TypoScript/Main/constants.typoscript`, together with the template path
+overrides and meta tags.
+
+### Backend layouts
+
+| Backend layout | Used for |
+|---|---|
+| `restaurant_template_default` | Home page |
+| `restaurant_template_Error` | 404 page |
+
+### Google Maps API key
+
+If Go Maps is installed, set your own API key in **Site Management → Settings** or with the
+constant `plugin.tx_gomapsext.settings.apiKey`. The demo data contains no API key.
+
+## 9. Configure the Booking Form
+
+The table booking form is a TYPO3 core form (EXT:form).
+
+- **Form definition:** `Resources/Private/Forms/Booking.form.yaml`
+  (fields: first name, last name, e-mail, phone, date, time, persons).
+- **Content element:** "Form" on the home page.
+- **Change the receiver address** (default `restaurant@test.com`) in one of two places:
+  - in the form definition (finisher `EmailToReceiver`), or
+  - in the content element: tab **Plugin** → **Override finisher settings**.
+- The Reply-To address of the booking e-mail is the guest's address.
+- TYPO3 must be able to send mails: **Admin Tools → Settings → Configure mail**.
+
+**Editing the form in the Forms module:** forms stored in an extension folder are read-only
+there. Duplicate the form in the **Forms** module and select the copy in the content element.
+
+**Styling:** `Resources/Public/Css/form.css`. Field widths are set with the classes
+`rt-field-half`, `rt-field-third` and `rt-clear` in the form definition.
+
+**Form registration:** the form set `Configuration/Form/RestaurantTemplate/config.yaml`
+allows forms from `EXT:restaurant_template/Resources/Private/Forms/`. TYPO3 14 discovers it
+automatically. On TYPO3 13.4 it is registered via TypoScript (`Form.typoscript`,
+`ext_localconf.php`).
+
+## 10. Configure the Website
+
+Open **Site Management → Sites** and verify that the site configuration written by the setup is correct.
+
+Check:
+
+- Site identifier (`restaurant-template`).
+- Base URL (your domain).
+- Root page ID.
+- Language configuration.
+- Error handling: the site configuration (`errorHandling`) shows page 8 for 404 errors.
+
+### Adding a language
+
+Languages are configured in the site configuration only. No TypoScript changes are needed.
+
+1. **Site Management → Sites → Edit → Languages** → add the language
+   (e.g. German, base `/de/`, navigation title `DE`).
+2. Translate the pages and content in the **Page** module.
+
+The language menu shows every language that is available for the current page.
+
+## 11. Frontend Verification
+
+Open your website in a browser.
+
+Verify the following (these sections come from the demo content):
+
+- Restaurant Template frontend design loads.
+- Header and navigation display correctly.
+- The demo sections of the one-page layout display.
+- Booking form works: validation, confirmation message and e-mail to the receiver.
+- Map works when Go Maps is installed (API key required).
+- A non-existing URL shows the 404 page.
+
+If the frontend displays an error, inspect the TYPO3 logs (`var/log/`) and verify the
+site set or TypoScript configuration.
+
+## 12. Troubleshooting
+
+### Extension not appearing
+
+Run:
+
+```bash
+composer show restaurant_template/restaurant_template
+```
+
+Check the Composer path repository and extension folder.
+
+### `Table '...tx_restauranttemplate_...' doesn't exist`
+
+The tables were not created yet. Run:
+
+```bash
+vendor/bin/typo3 extension:setup
+vendor/bin/typo3 cache:flush
+```
+
+Or open **Admin Tools → Maintenance → Analyze Database Structure** and apply all suggestions.
+
+### Only the menu is shown (MariaDB / MySQL 8)
+
+After `extension:setup` the frontend shows only the menu. `pages`, `sys_file*` and
+`tx_restauranttemplate_*` are filled, but `tt_content` is empty. `extension:setup` still
+reports success, because TYPO3 skips failing static-data statements silently.
+
+**Cause:** the `INSERT INTO tt_content` column list in `ext_tables_static+adt.sql` uses the
+column `recursive` without quotes. `RECURSIVE` is a reserved word in MariaDB 10.2+ and MySQL 8.
+
+**Workaround (fresh site only):**
+
+```bash
+F=packages/restaurant_template/ext_tables_static+adt.sql
+sed -i '24s/, recursive,/, `recursive`,/' "$F"
+mysql --force -u USER -p DBNAME < "$F" 2>&1 | grep "^ERROR" | grep -v "Duplicate entry"
+vendor/bin/typo3 cache:flush
+```
+
+### "Row size too large" on `tt_content`
+
+Restaurant Template was installed into the same database as Corporate Template. Both add many
+`varchar(255)` columns to `tt_content`. Use a separate installation and database.
+
+### Booking e-mails are not sent
+
+- Check **Admin Tools → Settings → Configure mail** and send a test mail.
+- Check the receiver address in the form definition or in the content element
+  (**Plugin** → **Override finisher settings**).
+
+### Frontend is blank or unstyled
+
+Check:
+
+- Go to **Admin Tools → Maintenance → Analyze Database Structure**, select the Restaurant
+  Template tables it lists, and click **Apply selected changes**.
+- The site configuration points to the correct root page and base URL.
+- Page layout (backend layout `restaurant_template_default` on the home page).
+- TYPO3 error logs.
+
+### Demo sections are missing
+
+The sections of the one-page layout are demo records. They are only present if
+`vendor/bin/typo3 extension:setup` has run (section 7). On MariaDB / MySQL 8 see
+[Only the menu is shown](#only-the-menu-is-shown-mariadb--mysql-8).
+
+### "Contact info" and "Opening hours" are listed as unused
+
+These content elements exist in the demo data but are not part of the backend layout and
+are not rendered. The Page module lists them as "unused". This is expected.
+
+### Clear cache
+
+```bash
+vendor/bin/typo3 cache:flush
+```
+
+## 13. Updating from 2.0.0
+
+The demo data (`ext_tables_static+adt.sql`) changed in 2.1.0. On the next `extension:setup`
+TYPO3 imports it again and **replaces pages and content**.
+
+- Only update test or demo installations this way.
+- For a site with real content, back up the database first, or copy only the changed files
+  (form definition, `form.css`, TypoScript, TSconfig) and create the form content element yourself.
+
+## 14. Installation Complete
+
+Restaurant Template installation is complete when:
+
+- The extension is active.
+- `extension:setup` has run (database schema and demo content are available).
+- The site set `restaurant-template/site` is active (or the static TypoScript is included, not both).
+- Site configuration is correct.
+- The booking form sends e-mails to the right receiver.
+- Frontend pages render successfully.
+
+---
+
+## Authors
+Developed and maintained by **[SoftSolutions4U](https://www.softsolutions4u.com/)**:
+
+- Logesh (Developer)
+- Manimaran (QA)
+
+---
+
+## Support
+
+* Bug reports and feature requests: [Open an issue on GitHub](https://github.com/softsolutions4u/TYPO3-Corporate-Extension/issues) to report bugs, suggest improvements, or request features.
+* Commercial support and custom TYPO3 development: [SoftSolutions4U](https://www.softsolutions4u.com/) provides professional assistance for businesses using TYPO3, including installation and configuration of the Restaurant Template, theme and layout customization, TYPO3 version upgrades, custom extension development, and third-party integrations.
+- Contact us: <typo3support@softsolutions4u.com>
+
+The extension is available free of charge under the license specified in
+this repository. Commercial support and custom development services are
+available separately.
