@@ -470,7 +470,7 @@ Developed and maintained by **[SoftSolutions4U](https://www.softsolutions4u.com/
 
 ## Support
 
-* Bug reports and feature requests: [Open an issue on GitHub](https://github.com/softsolutions4u/TYPO3-Corporate-Extension/issues) to report bugs, suggest improvements, or request features.
+* Bug reports and feature requests: [Open an issue on GitHub](https://github.com/softsolutions4u/restaurant-template/issues) to report bugs, suggest improvements, or request features.
 * Commercial support and custom TYPO3 development: [SoftSolutions4U](https://www.softsolutions4u.com/) provides professional assistance for businesses using TYPO3, including installation and configuration of the Restaurant Template, theme and layout customization, TYPO3 version upgrades, custom extension development, and third-party integrations.
 - Contact us: <typo3support@softsolutions4u.com>
 
