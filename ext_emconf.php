@@ -2,7 +2,7 @@
 
 $EM_CONF[$_EXTKEY] = [
     'title' => 'Restaurant - One page responsive template',
-    'description' => 'One page responsive template for restaurants, bakeries, small businesses and startups. IMPORTANT: works ONLY in a fresh TYPO3 installation - the demo data replaces existing pages and content. Support: typo3support@softsolutions4u.com',
+    "description": "Restaurant Template - Free responsive TYPO3 sitepackage for restaurants, bakeries, small businesses and startups, built with Fluid. Compatible with TYPO3 v13 and v14. Demo link : https://typo3.restaurant-template.softsolutions4u.de/  | Support: info@softsolutions4u.com | Developed by SoftSolutions4U: softsolutions4u.com (English) and softsolutions4u.de (German).",  
     'category' => 'distribution',
     'state' => 'stable',
     'author' => 'SoftSolutions4U',
