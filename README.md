@@ -432,7 +432,7 @@ vendor/bin/typo3 cache:flush
 
 ## 13. Updating from 2.0.0
 
-The demo data (`ext_tables_static+adt.sql`) changed in 2.1.0. On the next `extension:setup`
+The demo data (`ext_tables_static+adt.sql`) changed in 2.0.0. On the next `extension:setup`
 TYPO3 imports it again and **replaces pages and content**.
 
 - Only update test or demo installations this way.
