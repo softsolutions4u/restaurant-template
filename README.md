@@ -250,7 +250,11 @@ Structure** and confirm that no changes are left.
 
 1. Open **Site Management → Sites**.
 2. Edit the site of the root page.
-3. Check that **Sets** includes `Restaurant Template`.
+   <img width="1920" height="869" alt="image" src="https://github.com/user-attachments/assets/4e7cc629-21af-4063-8fb8-cff8ad73807f" />
+
+4. Check that **Sets** includes `Restaurant Template`.
+   <img width="1920" height="869" alt="image" src="https://github.com/user-attachments/assets/e6cfcffe-8992-4f7c-9483-b14ec9a22b52" />
+
 
 The site set provides TypoScript and page TSconfig (backend layouts, CKEditor preset).
 It depends on `typo3/fluid-styled-content` and `typo3/form`, which are loaded automatically.
