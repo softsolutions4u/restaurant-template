@@ -238,13 +238,11 @@ The setup:
 
 **Optional check in the backend:** open **Admin Tools → Maintenance → Analyze Database
 Structure** and confirm that no changes are left.
+<img width="1920" height="869" alt="image" src="https://github.com/user-attachments/assets/538bc087-aef9-413e-b1a0-e75a63b11e8e" />
+
 
 > **Note:** *Analyze Database Structure* only creates tables and fields. It does **not**
 > import the demo content or write the site configuration. Use `extension:setup` for that.
-
-> **MariaDB / MySQL 8:** if the frontend shows only the menu after the setup, the demo
-> content (`tt_content`) was not imported. See
-> [Only the menu is shown](#only-the-menu-is-shown-mariadb--mysql-8) in section 12.
 
 ## 8. Configure Restaurant Template TypoScript
 
