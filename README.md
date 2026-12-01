@@ -45,7 +45,7 @@ Before installing the extension, ensure that you have:
 - PHP 8.2 – 8.5.
 - Composer installed.
 - Shell access to the project (for `vendor/bin/typo3`).
-- Access to the Restaurant Template 2.1.0 ZIP package.
+- Access to the Restaurant Template 2.0.0 ZIP package.
 - A working mail configuration if the booking form should send e-mails
   (**Admin Tools → Settings → Configure mail**).
 
@@ -61,7 +61,7 @@ The extension declares these mandatory TYPO3 dependencies:
 
 ## 3. Download Restaurant Template
 
-1. Obtain the Restaurant Template 2.1.0 ZIP package from your extension provider.
+1. Obtain the Restaurant Template 2.0.0 ZIP package from your extension provider.
 2. Download the ZIP file to your local computer.
 3. Extract the package.
 4. Verify that the extracted folder contains:
@@ -164,7 +164,7 @@ The Restaurant Template supports additional integrations.
 These integrations are optional. Without them, the template still works, and their content
 elements simply render nothing.
 
-> Powermail is **not** needed. Since version 2.1.0 the booking form uses the TYPO3 core
+> Powermail is **not** needed. Since version 2.0.0 the booking form uses the TYPO3 core
 > form framework (EXT:form), which works on TYPO3 13.4 and 14.3 without extra extensions.
 
 **Install them before running the setup in section 7.** Then the demo map record is
