@@ -335,16 +335,6 @@ Check:
 - Language configuration.
 - Error handling: the site configuration (`errorHandling`) shows page 8 for 404 errors.
 
-### Adding a language
-
-Languages are configured in the site configuration only. No TypoScript changes are needed.
-
-1. **Site Management → Sites → Edit → Languages** → add the language
-   (e.g. German, base `/de/`, navigation title `DE`).
-2. Translate the pages and content in the **Page** module.
-
-The language menu shows every language that is available for the current page.
-
 ## 11. Frontend Verification
 
 Open your website in a browser.
