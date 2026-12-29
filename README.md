@@ -392,11 +392,6 @@ mysql --force -u USER -p DBNAME < "$F" 2>&1 | grep "^ERROR" | grep -v "Duplicate
 vendor/bin/typo3 cache:flush
 ```
 
-### "Row size too large" on `tt_content`
-
-Restaurant Template was installed into the same database as Corporate Template. Both add many
-`varchar(255)` columns to `tt_content`. Use a separate installation and database.
-
 ### Booking e-mails are not sent
 
 - Check **Admin Tools → Settings → Configure mail** and send a test mail.
